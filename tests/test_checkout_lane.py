@@ -53,3 +53,11 @@ class TestSelection(Base):
         self.assertEqual(sum(output['allocation'].values()),3)
         self.assertEqual(sum(output['planned_allocation'].values()),3)
         self.assertEqual(output['unused_slots'],0)
+
+    def test_same_input_reproduces_same_order(self):
+        pool = [self.hit,
+                replace(self.hit, key='second', row=self.hit.row | {'revision':2}),
+                replace(self.hit, key='third', row=self.hit.row | {'group':'monthly'})]
+        baseline = [item['key'] for item in self.select(pool)['items']]
+        shuffled = [item['key'] for item in self.select(list(reversed(pool)))['items']]
+        self.assertEqual(baseline, shuffled)

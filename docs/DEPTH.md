@@ -27,5 +27,9 @@
 | TRAP-50 | 通道量纲变更不应改变融合排名 | `src/harvestlane/renewal_recall/service.py` | `tests/test_renewal_recall.py::TestRetrieval::test_fusion_scale_invariance` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/harvestlane/cohort_routing/service.py` | `tests/test_cohort_routing.py::TestSignal::test_candidate_invariance_in_mixed_batch` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/harvestlane/renewal_recall/service.py` | `tests/test_renewal_recall.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| TRAP-57 | 可用日凑不满连期数时不得与满期同权 | `src/harvestlane/delivery_schedule/delivery_schedule_rules.py` | `tests/test_delivery_schedule.py::TestConsecutivePeriods::test_partial_period_never_matches_full_period_weight` |
+| TRAP-58 | 休市日不被例外绕过 | `src/harvestlane/delivery_schedule/delivery_schedule_rules.py` | `tests/test_delivery_schedule.py::TestCalendarRules::test_closed_day_is_not_bypassed_by_accepting_override` |
+| TRAP-59 | 同级冲突以拒收为准且与声明顺序无关 | `src/harvestlane/delivery_schedule/delivery_schedule_rules.py` | `tests/test_delivery_schedule.py::TestCalendarRules::test_equal_priority_conflict_resolves_to_refusal_either_order` |
+| TRAP-60 | 干线停运或休市规则更新后旧排位改判 | `src/harvestlane/delivery_schedule/service.py` | `tests/test_delivery_schedule.py::TestPolicyUpdateRejudges::test_rule_update_invalidates_previous_judgement` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。

@@ -5,6 +5,10 @@ from ..model import ContractError, identifier, integer, mapping, number, sequenc
 from .contracts import ItemAssessment
 
 
+SPEED_CEILING = 1.1
+SPEED_RANGE = .25
+
+
 @dataclass(frozen=True)
 class DeliveryCalendar:
     max_wait: int
@@ -119,8 +123,20 @@ def check(row, request, settings, cohort):
         if not opening:
             return ItemAssessment.refuse('DELIVERY_WINDOW_EMPTY')
         days = (date_value(opening[0])-start).days
+        planned = len(opening)
+        complete = planned>=settings.count
         details['next_ship_days'] = opening
+        details['periods_planned'] = planned
+        details['periods_required'] = settings.count
+        details['period_complete'] = complete
         details['planner_source'] = 'date_overrides' if overrides else 'weekly_schedule'
         details['closed_days_within_plan'] = sum(start<=item<=date_value(opening[-1]) for item in settings.closed)
-        return ItemAssessment(1.1-.25*days/settings.max_wait,details)
+        speed = SPEED_CEILING - SPEED_RANGE*days/settings.max_wait
+        if complete:
+            return ItemAssessment(speed,details)
+        # A plan that cannot chain the required consecutive periods must never match or
+        # outrank a full-period plan: cap it below the slowest reachable full-period
+        # speed, then scale by the fraction of required periods it can actually deliver.
+        multiplier = min(speed,SPEED_CEILING-SPEED_RANGE)*planned/settings.count
+        return ItemAssessment(multiplier,details)
     return ItemAssessment(details=details)
