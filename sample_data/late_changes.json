@@ -1,0 +1,56 @@
+{
+  "expected_epoch": 1,
+  "operator": "evening-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 2,
+      "title": "蔬菜周箱按月控制组入口",
+      "body": "蔬菜周箱按月控制组入口。保留家庭定期配送周期与退订入口。",
+      "region": "central",
+      "group": "weekly",
+      "roles": [],
+      "tags": [
+        "蔬菜周箱",
+        "续配"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "续配"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "components": [
+          {
+            "kind": "recalled",
+            "quantity": 1
+          }
+        ],
+        "subscription_only": true,
+        "weekdays": [
+          1,
+          4
+        ],
+        "price_cents": 4200,
+        "delivery_route": "south",
+        "ingredients": [
+          "carrot",
+          "lettuce"
+        ]
+      }
+    },
+    {
+      "key": "delayed-error",
+      "title": "蔬菜周箱按月控制组入口",
+      "starts": 15001,
+      "ends": 15000
+    }
+  ],
+  "remove": [
+    {
+      "key": "unrelated",
+      "revision": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "query": "周配送",
+  "actor": "family-21",
+  "at": 12000,
+  "limit": 4,
+  "request_id": "day-shift",
+  "facets": {
+    "class": "续配"
+  }
+}

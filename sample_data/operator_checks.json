@@ -1,0 +1,11 @@
+{
+  "accept": {
+    "delivery_from": "2026-12-01",
+    "account_type": "family"
+  },
+  "deny": {
+    "account_type": "single"
+  },
+  "reason": "MEMBERSHIP_NEEDED",
+  "evidence": "next_ship_days"
+}
